@@ -394,6 +394,10 @@
     "HUD buttons": "Botones del HUD",
     "HUD buttons · poster art": "Botones del HUD · carátula",
     "Poster art": "Carátula",
-    "No video loaded": "Ningún vídeo cargado"
+    "No video loaded": "Ningún vídeo cargado",
+    "Check for updates": "Buscar actualizaciones",
+    "Update available": "Hay una actualización disponible",
+    "Donate": "Donar",
+    "Report a bug": "Informar de un error"
   }
 }
