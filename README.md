@@ -25,6 +25,8 @@ A pack maps the English the player is written in to another language. It is a fl
 
 A line a pack does not carry is simply left in English, so a half-finished pack is still usable. Keep `{0}`-style placeholders exactly as they are: they are filled in by the player.
 
+Each of the nine packs carries 242 lines: the player's own labels and menus, every sidebar and subtitles card, the window's tooltips and transport labels, and all twenty stops of the first-launch tour (its title, its one-line note, and the narration the caption prints word for word). The key must match the English the player is written in exactly - an ellipsis, a hyphen and a dash are three different characters - so copy the key from an existing line rather than retyping it.
+
 ## The ten shipped languages
 
 | id | language |
