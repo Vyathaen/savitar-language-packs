@@ -4,6 +4,13 @@ name: manifest
 # discards a download whose SHA-256 does not match, so a pack pushed without a
 # regenerated manifest takes that language off the download button silently.
 # This is the gate that stops it reaching main.
+#
+# Two checks, because they answer different questions:
+#   the tree  - is what was just checked out consistent?
+#   the range - is every commit this push delivers consistent? A clean tip on top
+#               of a broken commit still leaves that commit in history, where a
+#               bisect or a `git checkout` of it gets packs that cannot be
+#               verified. Same rule as .githooks/pre-push, on the server side.
 
 on:
   push:
@@ -18,6 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The range check needs the commits before this one, so the default
+          # shallow clone is not enough.
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - uses: actions/setup-python@v5
         with:
@@ -25,3 +37,9 @@ jobs:
 
       - name: Packs must match packs/manifest.json
         run: python check-manifest.py
+
+      - name: Every commit in this push must match its manifest
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python check-manifest.py --range "${BASE}..${TIP}"
