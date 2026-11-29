@@ -433,6 +433,9 @@
     "One payment, no subscription, no expiry. The key is checked on this PC and never sent anywhere.": "Um pagamento, sem subscrição e sem validade. A chave é verificada neste PC e nunca é enviada para lado nenhum.",
     "Export is locked. The player is free; Export is the one paid feature.": "O Export está bloqueado. O leitor é gratuito; o Export é a única função paga.",
     "Export is unlocked on this PC · {0}": "O Export está desbloqueado neste PC · {0}",
-    "Replace key": "Substituir chave"
+    "Replace key": "Substituir chave",
+    "Support Savitar Player": "Apoiar o Savitar Player",
+    "A one-off tip. Nothing is unlocked by it, and the player works the same either way.": "Uma gorjeta única. Não desbloqueia nada e o leitor funciona da mesma forma com ou sem ela.",
+    "Open the tip page": "Abrir a página de gorjetas"
   }
 }
