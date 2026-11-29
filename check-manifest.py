@@ -12,93 +12,108 @@ be: the hashes, and nothing else. Its logic mirrors the generator - raw bytes,
 lowercase hex, both directions - so the two cannot disagree about what "matching"
 means.
 
-Run it before pushing (`git config core.hooksPath .githooks` installs the hook
-that does), and CI runs it on every push and pull request.
+    python check-manifest.py                 # the tree this file sits in
+    python check-manifest.py --tree DIR      # a tree extracted elsewhere
+
+The pre-push hook extracts each pushed commit (not the working tree) and points
+this at it, so a push of commits other than the ones on disk is still checked
+against the bytes it will actually deliver.
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-PACKS = ROOT / "packs"
-MANIFEST = PACKS / "manifest.json"
 
-problems: list[str] = []
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--tree", default=None,
+                        help="root of the tree to check (default: this file's folder)")
+    args = parser.parse_args()
+
+    root = Path(args.tree).resolve() if args.tree else Path(__file__).resolve().parent
+    packs = root / "packs"
+    manifest = packs / "manifest.json"
+
+    problems: list[str] = []
+
+    def fail(message: str) -> None:
+        problems.append(message)
+
+    # The hash is over the file's exact bytes, so a checkout that rewrites line
+    # endings produces a different file from the one that was hashed.
+    attributes = root / ".gitattributes"
+    if not attributes.is_file() or "*.json -text" not in attributes.read_text(encoding="utf-8"):
+        fail(".gitattributes must contain '*.json -text' - without it git rewrites line "
+             "endings on checkout and every hash here describes a file nobody downloads")
+
+    if not packs.is_dir():
+        print(f"FAIL no packs/ folder in {root}", file=sys.stderr)
+        return 1
+
+    if not manifest.is_file():
+        fail("packs/manifest.json is missing - the player cannot verify a single pack without it")
+
+    published: dict[str, str] = {}
+    if manifest.is_file():
+        try:
+            document = json.loads(manifest.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            fail(f"packs/manifest.json is not JSON ({error})")
+            document = {}
+        published = document.get("packs", document) if isinstance(document, dict) else {}
+        if not isinstance(published, dict) or not published:
+            fail("packs/manifest.json has no 'packs' object")
+
+    actual: dict[str, str] = {}
+    for path in sorted(packs.glob("*.json")):
+        if path.name == "manifest.json":
+            continue
+
+        raw = path.read_bytes()
+        try:
+            pack = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            fail(f"{path.name}: not readable JSON ({error})")
+            continue
+
+        if pack.get("id") != path.stem:
+            fail(f"{path.name}: id is '{pack.get('id')}', so the player would ask for "
+                 f"{pack.get('id')}.json and never see this hash")
+            continue
+
+        if not pack.get("strings"):
+            continue
+
+        actual[path.stem] = hashlib.sha256(raw).hexdigest()
+
+    for pack_id, digest in sorted(actual.items()):
+        if pack_id not in published:
+            fail(f"{pack_id}: pack exists but is not in the manifest")
+        elif str(published[pack_id]).lower() != digest:
+            fail(f"{pack_id}: manifest says {published[pack_id]}, pack hashes to {digest}")
+
+    for pack_id in sorted(published):
+        if pack_id not in actual:
+            fail(f"{pack_id}: listed in the manifest but there is no such pack")
+
+    if problems:
+        for problem in problems:
+            print(f"FAIL {problem}", file=sys.stderr)
+        print(file=sys.stderr)
+        print("Regenerate the manifest in the player repository and commit it with the packs:",
+              file=sys.stderr)
+        print("  uv run python bench/pack-languages.py --packs <repo>/packs "
+              "--out <repo>/packs/manifest.json", file=sys.stderr)
+        return 1
+
+    print(f"ok: {len(actual)} packs match packs/manifest.json")
+    return 0
 
 
-def fail(message: str) -> None:
-    problems.append(message)
-
-
-# The hash is over the file's exact bytes, so a checkout that rewrites line
-# endings produces a different file from the one that was hashed.
-attributes = ROOT / ".gitattributes"
-if not attributes.is_file() or "*.json -text" not in attributes.read_text(encoding="utf-8"):
-    fail(".gitattributes must contain '*.json -text' - without it git rewrites line "
-         "endings on checkout and every hash here describes a file nobody downloads")
-
-if not MANIFEST.is_file():
-    fail("packs/manifest.json is missing - the player cannot verify a single pack without it")
-
-if not PACKS.is_dir():
-    print("FAIL no packs/ folder", file=sys.stderr)
-    raise SystemExit(1)
-
-published: dict[str, str] = {}
-if MANIFEST.is_file():
-    try:
-        document = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        fail(f"packs/manifest.json is not JSON ({error})")
-        document = {}
-    published = document.get("packs", document) if isinstance(document, dict) else {}
-    if not isinstance(published, dict) or not published:
-        fail("packs/manifest.json has no 'packs' object")
-
-actual: dict[str, str] = {}
-for path in sorted(PACKS.glob("*.json")):
-    if path.name == "manifest.json":
-        continue
-
-    raw = path.read_bytes()
-    try:
-        pack = json.loads(raw.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        fail(f"{path.name}: not readable JSON ({error})")
-        continue
-
-    if pack.get("id") != path.stem:
-        fail(f"{path.name}: id is '{pack.get('id')}', so the player would ask for "
-             f"{pack.get('id')}.json and never see this hash")
-        continue
-
-    if not pack.get("strings"):
-        continue
-
-    actual[path.stem] = hashlib.sha256(raw).hexdigest()
-
-for pack_id, digest in sorted(actual.items()):
-    if pack_id not in published:
-        fail(f"{pack_id}: pack exists but is not in the manifest")
-    elif str(published[pack_id]).lower() != digest:
-        fail(f"{pack_id}: manifest says {published[pack_id]}, pack hashes to {digest}")
-
-for pack_id in sorted(published):
-    if pack_id not in actual:
-        fail(f"{pack_id}: listed in the manifest but there is no such pack")
-
-if problems:
-    for problem in problems:
-        print(f"FAIL {problem}", file=sys.stderr)
-    print(file=sys.stderr)
-    print("Regenerate the manifest in the player repository and commit it with the packs:",
-          file=sys.stderr)
-    print("  uv run python bench/pack-languages.py --packs <repo>/packs "
-          "--out <repo>/packs/manifest.json", file=sys.stderr)
-    raise SystemExit(1)
-
-print(f"ok: {len(actual)} packs match packs/manifest.json")
+if __name__ == "__main__":
+    raise SystemExit(main())

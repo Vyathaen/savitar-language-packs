@@ -5,41 +5,107 @@
 #   git config core.hooksPath .githooks
 #
 # The same check runs in CI (.github/workflows/manifest.yml); this one stops the
-# push before it leaves the machine. `git push --no-verify` skips it, which is the
-# wrong fix for a mismatch - regenerate the manifest instead.
+# push before it leaves the machine.
 #
-# It checks the working tree, which is what a person is pushing in every normal
-# case. A push of some other commit (a cherry-pick from elsewhere, a deletion of a
-# branch) has nothing here to check, and deleting a ref is not how a pack reaches
-# main, so a delete-only push is allowed through.
+# It checks **the commits being pushed**, not the working tree: each commit that
+# touches packs/ or .gitattributes is extracted to a temporary directory and
+# checked there. A working-tree check answers a different question - "are the
+# files on my disk consistent?" - and can pass or fail for reasons unrelated to
+# what is being delivered, e.g. a clean tree pushing an earlier, broken commit,
+# or a dirty tree pushing a good one.
+#
+# `git push --no-verify` skips it, which is the wrong fix for a mismatch.
 
 deleting_only=yes
+checked=0
+failed=0
+
+root=$(git rev-parse --show-toplevel) || exit 1
+
+find_python() {
+    # On Windows a `python3` on PATH is often the Microsoft Store stub, which
+    # answers `command -v` and then refuses to run, so finding one is not proof.
+    for candidate in python python3 py; do
+        if command -v "$candidate" >/dev/null 2>&1 &&
+           "$candidate" -c "import sys; sys.exit(0 if sys.version_info > (3, 8) else 1)" >/dev/null 2>&1; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+check_commit() {
+    commit=$1
+
+    # Only commits that can change a hash are worth extracting.
+    changed=$(git diff-tree --no-commit-id --name-only -r "$commit" 2>/dev/null)
+    [ -n "$changed" ] || return 0
+    printf '%s\n' "$changed" | grep -q -e '^packs/' -e '^\.gitattributes$' || return 0
+
+    # A commit that has no packs yet (the first one, or a commit before this
+    # repository held any) has nothing to verify.
+    git cat-file -e "$commit:packs/manifest.json" 2>/dev/null || return 0
+
+    tmp=$(mktemp -d 2>/dev/null) || tmp="${TMPDIR:-/tmp}/pack-check.$$"
+    mkdir -p "$tmp" || return 1
+    if ! git archive "$commit" packs .gitattributes 2>/dev/null | tar -x -C "$tmp" 2>/dev/null; then
+        echo "pre-push: could not extract commit $commit to check it" >&2
+        rm -rf "$tmp"
+        return 1
+    fi
+
+    printf 'pre-push: checking %.7s %s\n' "$commit" "$(git log -1 --format=%s "$commit")"
+    if "$py" "$root/check-manifest.py" --tree "$tmp"; then
+        rm -rf "$tmp"
+        return 0
+    fi
+    rm -rf "$tmp"
+    echo "pre-push: commit $(git rev-parse --short "$commit") would publish a mismatch." >&2
+    return 1
+}
+
+py=$(find_python) || {
+    echo "pre-push: no working Python 3 on PATH, so the manifest cannot be checked." >&2
+    echo "pre-push: install Python 3, or push with --no-verify and let CI catch it." >&2
+    exit 1
+}
+
 while read -r local_ref local_sha remote_ref remote_sha; do
     case "$local_sha" in
-        0000000000000000000000000000000000000000) ;;
-        *) deleting_only=no ;;
+        0000000000000000000000000000000000000000)
+            # Deleting a ref publishes nothing, so there is nothing to check.
+            continue
+            ;;
     esac
+    deleting_only=no
+
+    if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+        # A new branch: every commit it has that no remote already has. If that
+        # comes back empty (the commits are already on another remote), the tip
+        # is still what this push delivers.
+        range=$(git rev-list "$local_sha" --not --remotes 2>/dev/null)
+        [ -n "$range" ] || range=$local_sha
+    else
+        range=$(git rev-list "$remote_sha..$local_sha" 2>/dev/null)
+    fi
+
+    for commit in $range; do
+        checked=$((checked + 1))
+        if ! check_commit "$commit"; then
+            failed=1
+        fi
+    done
 done
 
 [ "$deleting_only" = yes ] && exit 0
 
-root=$(git rev-parse --show-toplevel) || exit 1
-
-# Probe: on Windows a `python3` on PATH is often the Microsoft Store stub, which
-# responds to `command -v` and then refuses to run, so finding one is not proof.
-py=
-for candidate in python python3 py; do
-    if command -v "$candidate" >/dev/null 2>&1 &&
-       "$candidate" -c "import sys; sys.exit(0 if sys.version_info > (3, 8) else 1)" >/dev/null 2>&1; then
-        py=$candidate
-        break
-    fi
-done
-
-if [ -z "$py" ]; then
-    echo "pre-push: no working Python 3 on PATH, so the manifest cannot be checked." >&2
-    echo "pre-push: install Python 3, or push with --no-verify and let CI catch it." >&2
+if [ "$failed" -ne 0 ]; then
+    echo >&2
+    echo "pre-push: regenerate the manifest and commit it with the packs, then push again." >&2
     exit 1
 fi
 
-exec "$py" "$root/check-manifest.py"
+[ "$checked" -gt 0 ] || echo "pre-push: no commit in this push touches packs/ or .gitattributes"
+
+exit 0
