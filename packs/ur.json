@@ -394,6 +394,16 @@
     "HUD buttons": "HUD بٹن",
     "HUD buttons · poster art": "HUD بٹن · پوسٹر آرٹ",
     "Poster art": "پوسٹر آرٹ",
-    "No video loaded": "کوئی ویڈیو لوڈ نہیں"
+    "No video loaded": "کوئی ویڈیو لوڈ نہیں",
+    "LANGUAGE": "زبان",
+    "KEYBINDS": "کی بائنڈز",
+    "ABOUT": "تعارف",
+    "TERMS": "شرائط",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "وہ لائسنس جس کے تحت یہ پلیئر تقسیم ہوتا ہے، اور ہر اُس جزو کے نوٹس جو یہ شامل کرتا ہے یا ڈاؤن لوڈ کرتا ہے۔ دونوں اُسی شکل میں کھلتے ہیں جس شکل میں یہ بلڈ کے ساتھ آتے ہیں۔",
+    "Licence terms": "لائسنس کی شرائط",
+    "Third-party notices": "فریق ثالث کے نوٹس",
+    "Opened {0}.": "{0} کھول دیا گیا۔",
+    "Cannot find {0} beside the player.": "پلیئر کے پاس {0} نہیں ملا۔",
+    "Cannot open {0}: {1}": "{0} کھولا نہیں جا سکا: {1}"
   }
 }

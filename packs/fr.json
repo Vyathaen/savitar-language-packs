@@ -405,6 +405,16 @@
     "Cancel": "Annuler",
     "Paste a stream link: http, https, rtsp, rtmp or udp.": "Collez un lien de diffusion : http, https, rtsp, rtmp ou udp.",
     "That is not a stream link. Paste an address, not a file path.": "Ce n'est pas un lien de diffusion. Collez une adresse, pas un chemin de fichier.",
-    "That is a web page, not a stream. Paste the address of the video itself.": "Ceci est une page web, pas un flux. Collez l'adresse de la vidéo elle-même."
+    "That is a web page, not a stream. Paste the address of the video itself.": "Ceci est une page web, pas un flux. Collez l'adresse de la vidéo elle-même.",
+    "LANGUAGE": "LANGUE",
+    "KEYBINDS": "RACCOURCIS",
+    "ABOUT": "À PROPOS",
+    "TERMS": "CONDITIONS",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "La licence qui régit ce lecteur, et les mentions de chaque composant qu'il embarque ou télécharge. Les deux s'ouvrent tels qu'ils sont livrés avec cette version.",
+    "Licence terms": "Conditions de licence",
+    "Third-party notices": "Mentions des tiers",
+    "Opened {0}.": "{0} a été ouvert.",
+    "Cannot find {0} beside the player.": "Impossible de trouver {0} à côté du lecteur.",
+    "Cannot open {0}: {1}": "Impossible d'ouvrir {0} : {1}"
   }
 }

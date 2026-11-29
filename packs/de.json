@@ -398,6 +398,16 @@
     "Check for updates": "Nach Updates suchen",
     "Update available": "Update verfügbar",
     "Donate": "Spenden",
-    "Report a bug": "Fehler melden"
+    "Report a bug": "Fehler melden",
+    "LANGUAGE": "SPRACHE",
+    "KEYBINDS": "TASTENKÜRZEL",
+    "ABOUT": "ÜBER",
+    "TERMS": "RECHTLICHES",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "Die Lizenz, unter der dieser Player ausgeliefert wird, und die Hinweise zu jeder Komponente, die er enthält oder herunterlädt. Beide öffnen sich so, wie sie mit dieser Version ausgeliefert werden.",
+    "Licence terms": "Lizenzbedingungen",
+    "Third-party notices": "Hinweise zu Drittanbietern",
+    "Opened {0}.": "{0} wurde geöffnet.",
+    "Cannot find {0} beside the player.": "{0} wurde neben dem Player nicht gefunden.",
+    "Cannot open {0}: {1}": "{0} kann nicht geöffnet werden: {1}"
   }
 }

@@ -394,6 +394,16 @@
     "HUD buttons": "HUD 按钮",
     "HUD buttons · poster art": "HUD 按钮 · 海报美术",
     "Poster art": "海报美术",
-    "No video loaded": "未加载视频"
+    "No video loaded": "未加载视频",
+    "LANGUAGE": "语言",
+    "KEYBINDS": "快捷键",
+    "ABOUT": "关于",
+    "TERMS": "条款",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "本播放器所依据的许可，以及它所包含或下载的每个组件的声明。两者都按此版本附带的文件原样打开。",
+    "Licence terms": "许可条款",
+    "Third-party notices": "第三方声明",
+    "Opened {0}.": "已打开 {0}。",
+    "Cannot find {0} beside the player.": "在播放器旁边找不到 {0}。",
+    "Cannot open {0}: {1}": "无法打开 {0}：{1}"
   }
 }

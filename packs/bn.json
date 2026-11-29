@@ -394,6 +394,16 @@
     "HUD buttons": "HUD বোতাম",
     "HUD buttons · poster art": "HUD বোতাম · পোস্টার আর্ট",
     "Poster art": "পোস্টার আর্ট",
-    "No video loaded": "কোন ভিডিও লোড করা হয়নি"
+    "No video loaded": "কোন ভিডিও লোড করা হয়নি",
+    "LANGUAGE": "ভাষা",
+    "KEYBINDS": "কীবাইন্ড",
+    "ABOUT": "সম্পর্কে",
+    "TERMS": "শর্তাবলি",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "এই প্লেয়ারটি যে লাইসেন্সের অধীনে বিতরণ করা হয়, এবং এটি যেসব কম্পোনেন্ট অন্তর্ভুক্ত বা ডাউনলোড করে তাদের নোটিশ। দুটিই এই বিল্ডের সঙ্গে আসা ফাইল হিসেবেই খোলে।",
+    "Licence terms": "লাইসেন্সের শর্তাবলি",
+    "Third-party notices": "তৃতীয় পক্ষের নোটিশ",
+    "Opened {0}.": "{0} খোলা হয়েছে।",
+    "Cannot find {0} beside the player.": "প্লেয়ারের পাশে {0} পাওয়া যায়নি।",
+    "Cannot open {0}: {1}": "{0} খোলা যায়নি: {1}"
   }
 }

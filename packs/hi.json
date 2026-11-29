@@ -394,6 +394,16 @@
     "HUD buttons": "HUD बटन",
     "HUD buttons · poster art": "HUD बटन · पोस्टर कला",
     "Poster art": "पोस्टर कला",
-    "No video loaded": "कोई वीडियो लोड नहीं किया गया"
+    "No video loaded": "कोई वीडियो लोड नहीं किया गया",
+    "LANGUAGE": "भाषा",
+    "KEYBINDS": "कीबाइंड",
+    "ABOUT": "परिचय",
+    "TERMS": "शर्तें",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "यह प्लेयर जिस लाइसेंस के अंतर्गत वितरित होता है, और उसमें शामिल या डाउनलोड किए जाने वाले हर घटक की सूचनाएँ। दोनों उसी रूप में खुलती हैं जिस रूप में वे इस बिल्ड के साथ आती हैं।",
+    "Licence terms": "लाइसेंस की शर्तें",
+    "Third-party notices": "तृतीय-पक्ष सूचनाएँ",
+    "Opened {0}.": "{0} खोला गया।",
+    "Cannot find {0} beside the player.": "प्लेयर के पास {0} नहीं मिला।",
+    "Cannot open {0}: {1}": "{0} खोला नहीं जा सका: {1}"
   }
 }

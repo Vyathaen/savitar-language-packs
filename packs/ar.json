@@ -394,6 +394,16 @@
     "HUD buttons": "أزرار HUD",
     "HUD buttons · poster art": "أزرار HUD · رسوم الملصق",
     "Poster art": "فن الملصقات",
-    "No video loaded": "لا يوجد فيديو محمل"
+    "No video loaded": "لا يوجد فيديو محمل",
+    "LANGUAGE": "اللغة",
+    "KEYBINDS": "اختصارات المفاتيح",
+    "ABOUT": "حول",
+    "TERMS": "الشروط",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "الترخيص الذي يُوزَّع به هذا المشغّل، وإشعارات كل مكوّن يضمّه أو ينزّله. يُفتح كلاهما كما يأتي مع هذه النسخة.",
+    "Licence terms": "شروط الترخيص",
+    "Third-party notices": "إشعارات الأطراف الثالثة",
+    "Opened {0}.": "تم فتح {0}.",
+    "Cannot find {0} beside the player.": "لا يمكن العثور على {0} بجانب المشغّل.",
+    "Cannot open {0}: {1}": "لا يمكن فتح {0}: {1}"
   }
 }

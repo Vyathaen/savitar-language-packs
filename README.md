@@ -25,30 +25,55 @@ A pack maps the English the player is written in to another language. It is a fl
 
 A line a pack does not carry is simply left in English, so a half-finished pack is still usable. Keep `{0}`-style placeholders exactly as they are: they are filled in by the player.
 
-Each of the nine packs carries 242 lines: the player's own labels and menus, every sidebar and subtitles card, the window's tooltips and transport labels, and all twenty stops of the first-launch tour (its title, its one-line note, and the narration the caption prints word for word). The key must match the English the player is written in exactly - an ellipsis, a hyphen and a dash are three different characters - so copy the key from an existing line rather than retyping it.
+Each pack carries the player's 402 strings - 413 in `es`, `fr` and `pt`, 406 in `bg`, `de` and `ru` - covering its own labels and menus, every sidebar and subtitles card, the Preferences tabs and their ABOUT card, the window's tooltips and transport labels, and all twenty stops of the first-launch tour (its title, its one-line note, and the narration the caption prints word for word). The key must match the English the player is written in exactly - an ellipsis, a hyphen and a dash are three different characters - so copy the key from an existing line rather than retyping it.
 
-## The ten shipped languages
+## `packs/manifest.json`
+
+```json
+{
+  "packs": {
+    "fr": "<sha256 of packs/fr.json>"
+  }
+}
+```
+
+The player hashes the file it downloads against this manifest before it parses it, and **discards a pack whose hash does not match**. So the manifest is not optional paperwork: edit a pack without regenerating it and that language stops installing, with the download reporting a mismatch.
+
+**Every commit that touches a `packs/*.json` must update `packs/manifest.json` in the same commit.** It is generated from this folder, never by hand:
+
+```
+uv run python ../SavitarPlayer/bench/pack-languages.py --packs packs --out packs/manifest.json
+uv run python ../SavitarPlayer/bench/pack-languages.py --packs packs --check packs/manifest.json
+```
+
+The second form is the check: it names every pack whose hash or presence disagrees with the manifest and exits non-zero. Run it before pushing. The hash is over the file's exact bytes, so line endings and a trailing newline are part of it; a `packs/manifest.json` copied from somewhere else, or generated from different copies of the files, will not match. Keys other than pack ids belong outside `"packs"`.
+
+## The shipped packs
 
 | id | language |
 | -- | -------- |
-| `en` | English (empty on purpose: the interface is written in it) |
-| `zh` | Chinese (Mandarin) |
-| `hi` | Hindi |
+| `ar` | Arabic |
+| `bg` | Bulgarian |
+| `bn` | Bengali |
+| `de` | German |
 | `es` | Spanish |
 | `fr` | French |
-| `ar` | Arabic |
-| `bn` | Bengali |
+| `hi` | Hindi |
+| `pl` | Polish |
 | `pt` | Portuguese |
 | `ru` | Russian |
 | `ur` | Urdu |
+| `zh` | Chinese (Mandarin) |
+
+English has no pack here: the interface is written in it, and the copy inside the player is empty on purpose.
 
 ## How the player uses them
 
 - Every pack also ships inside the player, so the interface works with no network.
 - A language is chosen from the Windows display language on the first launch, and remembered in the settings after that.
 - **Preferences** (right-click menu) changes it, and its *Download or update this pack* button fetches the copy from here into `%LOCALAPPDATA%\SavitarPlayer\languages\`.
-- A JSON file dropped in that folder by hand wins over both the embedded and the downloaded copy, which is the quickest way to try a wording.
+- A downloaded copy **wins over the one inside the player**, so a correction here reaches an existing install only on its next download - and a copy placed in that folder by hand wins over both, which is the quickest way to try a wording.
 
 ## Improving a translation
 
-Edit the file, keep the keys untouched, and open a pull request. The tour's captions are translated the same way - their English text is the key.
+Edit the file, keep the keys untouched, regenerate the manifest, and open a pull request. The tour's captions are translated the same way - their English text is the key.

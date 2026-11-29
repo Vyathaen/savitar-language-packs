@@ -398,6 +398,16 @@
     "Check for updates": "Проверить обновления",
     "Update available": "Доступно обновление",
     "Donate": "Поддержать",
-    "Report a bug": "Сообщить об ошибке"
+    "Report a bug": "Сообщить об ошибке",
+    "LANGUAGE": "ЯЗЫК",
+    "KEYBINDS": "СОЧЕТАНИЯ КЛАВИШ",
+    "ABOUT": "О ПРОГРАММЕ",
+    "TERMS": "ПРАВОВАЯ ИНФОРМАЦИЯ",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "Лицензия, по которой распространяется этот проигрыватель, и уведомления о каждом компоненте, который он содержит или загружает. Оба файла открываются в том виде, в каком поставляются с этой версией.",
+    "Licence terms": "Условия лицензии",
+    "Third-party notices": "Уведомления третьих сторон",
+    "Opened {0}.": "Открыт {0}.",
+    "Cannot find {0} beside the player.": "Не удалось найти {0} рядом с проигрывателем.",
+    "Cannot open {0}: {1}": "Не удалось открыть {0}: {1}"
   }
 }

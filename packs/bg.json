@@ -398,6 +398,16 @@
     "Check for updates": "Проверка за актуализации",
     "Update available": "Налична актуализация",
     "Donate": "Дари",
-    "Report a bug": "Докладвай за грешка"
+    "Report a bug": "Докладвай за грешка",
+    "LANGUAGE": "ЕЗИК",
+    "KEYBINDS": "КЛАВИШИ",
+    "ABOUT": "ОТНОСНО",
+    "TERMS": "ПРАВНИ УСЛОВИЯ",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "Лицензът, под който се разпространява този плейър, и бележките за всеки компонент, който включва или изтегля. И двете се отварят такива, каквито са в тази версия.",
+    "Licence terms": "Условия за лиценза",
+    "Third-party notices": "Бележки за трети страни",
+    "Opened {0}.": "Отвори {0}.",
+    "Cannot find {0} beside the player.": "{0} не е намерен до плейъра.",
+    "Cannot open {0}: {1}": "Не може да се отвори {0}: {1}"
   }
 }

@@ -405,6 +405,16 @@
     "Cancel": "Cancelar",
     "Paste a stream link: http, https, rtsp, rtmp or udp.": "Cole um link de transmissão: http, https, rtsp, rtmp ou udp.",
     "That is not a stream link. Paste an address, not a file path.": "Isso não é um link de transmissão. Cole um endereço, não o caminho de um arquivo.",
-    "That is a web page, not a stream. Paste the address of the video itself.": "Isso é uma página web, não uma transmissão. Cole o endereço do próprio vídeo."
+    "That is a web page, not a stream. Paste the address of the video itself.": "Isso é uma página web, não uma transmissão. Cole o endereço do próprio vídeo.",
+    "LANGUAGE": "IDIOMA",
+    "KEYBINDS": "ATALHOS",
+    "ABOUT": "ACERCA",
+    "TERMS": "CONDIÇÕES",
+    "The licence this player ships under, and the notices for every component it bundles or downloads. Both open as the files that came with this build.": "A licença ao abrigo da qual este leitor é distribuído e os avisos de cada componente que inclui ou descarrega. Ambos abrem tal como vêm com esta versão.",
+    "Licence terms": "Condições da licença",
+    "Third-party notices": "Avisos de terceiros",
+    "Opened {0}.": "Abriu {0}.",
+    "Cannot find {0} beside the player.": "Não é possível encontrar {0} junto do leitor.",
+    "Cannot open {0}: {1}": "Não é possível abrir {0}: {1}"
   }
 }
