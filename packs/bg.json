@@ -427,6 +427,9 @@
     "One payment, no subscription, no expiry. The key is checked on this PC and never sent anywhere.": "Едно плащане, без абонамент, без срок на валидност. Ключът се проверява на този компютър и никъде не се изпраща.",
     "Export is locked. The player is free; Export is the one paid feature.": "Export е заключен. Плеърът е безплатен; Export е единствената платена функция.",
     "Export is unlocked on this PC · {0}": "Export е отключен на този компютър · {0}",
-    "Replace key": "Смяна на ключ"
+    "Replace key": "Смяна на ключ",
+    "Support Savitar Player": "Подкрепи Savitar Player",
+    "A one-off tip. Nothing is unlocked by it, and the player works the same either way.": "Еднократен бакшиш. Не отключва нищо и плеърът работи по същия начин и без него.",
+    "Open the tip page": "Отвори страницата за бакшиш"
   }
 }
