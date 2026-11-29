@@ -7,6 +7,21 @@
 # The same check runs in CI (.github/workflows/manifest.yml); this one stops the
 # push before it leaves the machine. `git push --no-verify` skips it, which is the
 # wrong fix for a mismatch - regenerate the manifest instead.
+#
+# It checks the working tree, which is what a person is pushing in every normal
+# case. A push of some other commit (a cherry-pick from elsewhere, a deletion of a
+# branch) has nothing here to check, and deleting a ref is not how a pack reaches
+# main, so a delete-only push is allowed through.
+
+deleting_only=yes
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in
+        0000000000000000000000000000000000000000) ;;
+        *) deleting_only=no ;;
+    esac
+done
+
+[ "$deleting_only" = yes ] && exit 0
 
 root=$(git rev-parse --show-toplevel) || exit 1
 
