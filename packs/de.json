@@ -408,6 +408,25 @@
     "Third-party notices": "Hinweise zu Drittanbietern",
     "Opened {0}.": "{0} wurde geöffnet.",
     "Cannot find {0} beside the player.": "{0} wurde neben dem Player nicht gefunden.",
-    "Cannot open {0}: {1}": "{0} kann nicht geöffnet werden: {1}"
+    "Cannot open {0}: {1}": "{0} kann nicht geöffnet werden: {1}",
+    "Unlock Export": "Export freischalten",
+    "One payment, no subscription, no expiry. Everything else stays free.": "Einmal zahlen, kein Abo, kein Ablaufdatum. Alles andere bleibt kostenlos.",
+    "Export writes H.264, HEVC, AV1 or VP9 at the size you choose.": "Export schreibt H.264, HEVC, AV1 oder VP9 in der Größe, die du wählst.",
+    "Your files stay on your PC. Nothing is uploaded, and no account is needed.": "Deine Dateien bleiben auf deinem PC. Nichts wird hochgeladen, und ein Konto brauchst du nicht.",
+    "Your key arrives by email within 14 days of purchase. That wait is the 14-day withdrawal period, and it applies to every buyer.": "Dein Schlüssel kommt innerhalb von 14 Tagen nach dem Kauf per E-Mail. Diese Wartezeit ist das 14-tägige Widerrufsrecht, und sie gilt für jeden Käufer.",
+    "Buy a licence": "Lizenz kaufen",
+    "Enter a key": "Schlüssel eingeben",
+    "Cancel": "Abbrechen",
+    "Unlock": "Freischalten",
+    "I bought it and no key arrived": "Ich habe gekauft und keinen Schlüssel bekommen",
+    "Sold by {0}. Licence for one person, on the computers they use.": "Verkauf durch {0}. Lizenz für eine Person, auf den Computern, die sie nutzt.",
+    "Terms and withdrawal": "Bedingungen und Widerruf",
+    "This key does not match this build.": "Dieser Schlüssel passt nicht zu dieser Version.",
+    "Key accepted. Export is unlocked on this PC.": "Schlüssel angenommen. Export ist auf diesem PC freigeschaltet.",
+    "EXPORT LICENCE": "EXPORT-LIZENZ",
+    "One payment, no subscription, no expiry. The key is checked on this PC and never sent anywhere.": "Eine Zahlung, kein Abo, kein Ablaufdatum. Der Schlüssel wird auf diesem PC geprüft und nirgendwohin gesendet.",
+    "Export is locked. The player is free; Export is the one paid feature.": "Export ist gesperrt. Der Player ist kostenlos; Export ist die einzige kostenpflichtige Funktion.",
+    "Export is unlocked on this PC · {0}": "Export ist auf diesem PC freigeschaltet · {0}",
+    "Replace key": "Schlüssel ersetzen"
   }
 }
