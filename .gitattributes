@@ -1,1 +1,9 @@
 *.json -text
+
+# Scripts and config keep LF everywhere: the hook is a /bin/sh script, and a CRLF
+# copy fails in Git Bash before it checks anything.
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+.gitattributes text eol=lf
