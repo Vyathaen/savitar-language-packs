@@ -7,12 +7,16 @@
 # The same check runs in CI (.github/workflows/manifest.yml); this one stops the
 # push before it leaves the machine.
 #
-# It checks **the commits being pushed**, not the working tree: each commit that
-# touches packs/ or .gitattributes is extracted to a temporary directory and
-# checked there. A working-tree check answers a different question - "are the
-# files on my disk consistent?" - and can pass or fail for reasons unrelated to
-# what is being delivered, e.g. a clean tree pushing an earlier, broken commit,
-# or a dirty tree pushing a good one.
+# It checks **the commits being pushed**, not the working tree, because a
+# working-tree check answers a different question - "are the files on my disk
+# consistent?" - and can pass or fail for reasons unrelated to what is being
+# delivered, e.g. a clean tree pushing an earlier, broken commit, or a dirty tree
+# pushing a good one.
+#
+# Each commit is read straight out of the object database by
+# `check-manifest.py --commit`, which needs no checkout, no temporary directory
+# and no tar. A commit that cannot change a hash (one that touches neither
+# packs/ nor .gitattributes) is skipped before the checker is started.
 #
 # `git push --no-verify` skips it, which is the wrong fix for a mismatch.
 
@@ -38,31 +42,16 @@ find_python() {
 check_commit() {
     commit=$1
 
-    # Only commits that can change a hash are worth extracting.
+    # Only a commit that touches a pack or the attributes can change a hash.
     changed=$(git diff-tree --no-commit-id --name-only -r "$commit" 2>/dev/null)
     [ -n "$changed" ] || return 0
     printf '%s\n' "$changed" | grep -q -e '^packs/' -e '^\.gitattributes$' || return 0
 
-    # A commit that has no packs yet (the first one, or a commit before this
-    # repository held any) has nothing to verify.
+    # A commit before this repository held any pack has nothing to verify.
     git cat-file -e "$commit:packs/manifest.json" 2>/dev/null || return 0
 
-    tmp=$(mktemp -d 2>/dev/null) || tmp="${TMPDIR:-/tmp}/pack-check.$$"
-    mkdir -p "$tmp" || return 1
-    if ! git archive "$commit" packs .gitattributes 2>/dev/null | tar -x -C "$tmp" 2>/dev/null; then
-        echo "pre-push: could not extract commit $commit to check it" >&2
-        rm -rf "$tmp"
-        return 1
-    fi
-
     printf 'pre-push: checking %.7s %s\n' "$commit" "$(git log -1 --format=%s "$commit")"
-    if "$py" "$root/check-manifest.py" --tree "$tmp"; then
-        rm -rf "$tmp"
-        return 0
-    fi
-    rm -rf "$tmp"
-    echo "pre-push: commit $(git rev-parse --short "$commit") would publish a mismatch." >&2
-    return 1
+    "$py" "$root/check-manifest.py" --commit "$commit"
 }
 
 py=$(find_python) || {
