@@ -1,0 +1,28 @@
+name: manifest
+
+# A pack's bytes and its entry in packs/manifest.json go together: the player
+# discards a download whose SHA-256 does not match, so a pack pushed without a
+# regenerated manifest takes that language off the download button silently.
+# This is the gate that stops it reaching main.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Packs must match packs/manifest.json
+        run: python check-manifest.py

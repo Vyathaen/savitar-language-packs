@@ -76,4 +76,25 @@ English has no pack here: the interface is written in it, and the copy inside th
 
 ## Improving a translation
 
-Edit the file, keep the keys untouched, regenerate the manifest, and open a pull request. The tour's captions are translated the same way - their English text is the key.
+Edit the file, keep the keys untouched, regenerate the manifest, and open a pull request. The tour's captions are translated the same way - their English text is the key. Before the push, `python check-manifest.py` (or the hook below) has to pass, because the player refuses a pack whose hash does not match the manifest.
+
+## Two ways a change gets rejected
+
+Both exist because of the one failure this repository can cause silently: the player
+hashes the exact bytes it downloaded against `packs/manifest.json` and **discards the
+pack when they disagree**. A correction pushed without a regenerated manifest does not
+fall back to the old text - that language simply stops updating, reporting a mismatch,
+until someone notices.
+
+- **CI** (`.github/workflows/manifest.yml`) runs `check-manifest.py` on every push to
+  `main` and on every pull request. It fails on a pack that is missing from the
+  manifest, a manifest entry with no pack, a file whose `id` does not match its name,
+  and a repository where `.gitattributes` has lost `*.json -text` (without it, line
+  endings are rewritten on checkout and the hashes describe a file nobody downloads).
+- **A pre-push hook** runs the same script before the push leaves the machine.
+  Install it once per clone: `git config core.hooksPath .githooks`. On Windows, git
+  needs the hook to keep its executable bit, which it already has in the index.
+
+The manifest itself is generated in the player repository, which is not public -
+`check-manifest.py` here is the half that only needs to agree with it: same bytes,
+same lowercase hex, same rule in both directions.

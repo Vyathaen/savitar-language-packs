@@ -1,0 +1,30 @@
+#!/bin/sh
+# Refuse a push whose packs no longer match packs/manifest.json.
+#
+# Install it once per clone:
+#   git config core.hooksPath .githooks
+#
+# The same check runs in CI (.github/workflows/manifest.yml); this one stops the
+# push before it leaves the machine. `git push --no-verify` skips it, which is the
+# wrong fix for a mismatch - regenerate the manifest instead.
+
+root=$(git rev-parse --show-toplevel) || exit 1
+
+# Probe: on Windows a `python3` on PATH is often the Microsoft Store stub, which
+# responds to `command -v` and then refuses to run, so finding one is not proof.
+py=
+for candidate in python python3 py; do
+    if command -v "$candidate" >/dev/null 2>&1 &&
+       "$candidate" -c "import sys; sys.exit(0 if sys.version_info > (3, 8) else 1)" >/dev/null 2>&1; then
+        py=$candidate
+        break
+    fi
+done
+
+if [ -z "$py" ]; then
+    echo "pre-push: no working Python 3 on PATH, so the manifest cannot be checked." >&2
+    echo "pre-push: install Python 3, or push with --no-verify and let CI catch it." >&2
+    exit 1
+fi
+
+exec "$py" "$root/check-manifest.py"
