@@ -408,6 +408,25 @@
     "Third-party notices": "Бележки за трети страни",
     "Opened {0}.": "Отвори {0}.",
     "Cannot find {0} beside the player.": "{0} не е намерен до плейъра.",
-    "Cannot open {0}: {1}": "Не може да се отвори {0}: {1}"
+    "Cannot open {0}: {1}": "Не може да се отвори {0}: {1}",
+    "Unlock Export": "Отключи Export",
+    "One payment, no subscription, no expiry. Everything else stays free.": "Едно плащане, без абонамент и без срок на годност. Всичко останало остава безплатно.",
+    "Export writes H.264, HEVC, AV1 or VP9 at the size you choose.": "Export записва H.264, HEVC, AV1 или VP9 в размера, който избереш.",
+    "Your files stay on your PC. Nothing is uploaded, and no account is needed.": "Файловете ти остават на твоя компютър. Нищо не се качва и не ти трябва профил.",
+    "Your key arrives by email within 14 days of purchase. That wait is the 14-day withdrawal period, and it applies to every buyer.": "Ключът пристига по имейл до 14 дни след покупката. Това изчакване е 14-дневният срок за отказ и важи за всеки купувач.",
+    "Buy a licence": "Купи лиценз",
+    "Enter a key": "Въведи ключ",
+    "Cancel": "Отмени",
+    "Unlock": "Отключи",
+    "I bought it and no key arrived": "Купих, но ключ не дойде",
+    "Sold by {0}. Licence for one person, on the computers they use.": "Продавач: {0}. Лиценз за едно лице, на компютрите, които използва.",
+    "Terms and withdrawal": "Условия и отказ",
+    "This key does not match this build.": "Този ключ не пасва на тази версия.",
+    "Key accepted. Export is unlocked on this PC.": "Ключът е приет. Export е отключен на този компютър.",
+    "EXPORT LICENCE": "ЛИЦЕНЗ ЗА EXPORT",
+    "One payment, no subscription, no expiry. The key is checked on this PC and never sent anywhere.": "Едно плащане, без абонамент, без срок на валидност. Ключът се проверява на този компютър и никъде не се изпраща.",
+    "Export is locked. The player is free; Export is the one paid feature.": "Export е заключен. Плеърът е безплатен; Export е единствената платена функция.",
+    "Export is unlocked on this PC · {0}": "Export е отключен на този компютър · {0}",
+    "Replace key": "Смяна на ключ"
   }
 }
