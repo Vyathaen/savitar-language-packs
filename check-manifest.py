@@ -37,37 +37,40 @@ from pathlib import Path
 ZERO = "0" * 40
 
 
-def fail_lines(problems: list[str], where: str) -> None:
+def report(problems: list[str], label: str) -> None:
+    """One FAIL line naming the tree, then each problem indented under it."""
+    if not problems:
+        return
+    print(f"FAIL {label}", file=sys.stderr)
     for problem in problems:
-        print(f"FAIL {where}{problem}", file=sys.stderr)
+        print(f"     {problem}", file=sys.stderr)
 
 
-def verify(packs: dict[str, bytes], attributes: str | None, where: str = "") -> list[str]:
+def verify(packs: dict[str, bytes], attributes: str | None) -> list[str]:
     """Problems with one tree. `packs` maps "packs/<id>.json" to its exact bytes."""
     problems: list[str] = []
-    prefix = f"{where}: " if where else ""
 
     # The hash is over the file's exact bytes, so a checkout that rewrites line
     # endings produces a different file from the one that was hashed.
     if attributes is None or "*.json -text" not in attributes:
-        problems.append(prefix + ".gitattributes must contain '*.json -text' - without "
+        problems.append(".gitattributes must contain '*.json -text' - without "
                         "it git rewrites line endings and every hash here describes a "
                         "file nobody downloads")
 
     manifest = packs.get("packs/manifest.json")
     if manifest is None:
-        problems.append(prefix + "packs/manifest.json is missing - the player cannot "
+        problems.append("packs/manifest.json is missing - the player cannot "
                         "verify a single pack without it")
         published: dict[str, str] = {}
     else:
         try:
             document = json.loads(manifest.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
-            problems.append(prefix + f"packs/manifest.json is not JSON ({error})")
+            problems.append(f"packs/manifest.json is not JSON ({error})")
             document = {}
         published = document.get("packs", document) if isinstance(document, dict) else {}
         if not isinstance(published, dict) or not published:
-            problems.append(prefix + "packs/manifest.json has no 'packs' object")
+            problems.append("packs/manifest.json has no 'packs' object")
             published = {}
 
     actual: dict[str, str] = {}
@@ -78,10 +81,10 @@ def verify(packs: dict[str, bytes], attributes: str | None, where: str = "") -> 
         try:
             pack = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
-            problems.append(prefix + f"{name}: not readable JSON ({error})")
+            problems.append(f"{name}: not readable JSON ({error})")
             continue
         if pack.get("id") != Path(name).stem:
-            problems.append(prefix + f"{name}: id is '{pack.get('id')}', so the player "
+            problems.append(f"{name}: id is '{pack.get('id')}', so the player "
                             f"would ask for {pack.get('id')}.json and never see this hash")
             continue
         if not pack.get("strings"):
@@ -90,14 +93,14 @@ def verify(packs: dict[str, bytes], attributes: str | None, where: str = "") -> 
 
     for pack_id, digest in sorted(actual.items()):
         if pack_id not in published:
-            problems.append(prefix + f"{pack_id}: pack exists but is not in the manifest")
+            problems.append(f"{pack_id}: pack exists but is not in the manifest")
         elif str(published[pack_id]).lower() != digest:
-            problems.append(prefix + f"{pack_id}: manifest says {published[pack_id]}, "
+            problems.append(f"{pack_id}: manifest says {published[pack_id]}, "
                             f"pack hashes to {digest}")
 
     for pack_id in sorted(published):
         if pack_id not in actual:
-            problems.append(prefix + f"{pack_id}: listed in the manifest but there is no "
+            problems.append(f"{pack_id}: listed in the manifest but there is no "
                             f"such pack")
 
     return problems
@@ -139,7 +142,7 @@ def read_tree_from_commit(sha: str) -> tuple[dict[str, bytes], str | None]:
     return packs, attributes
 
 
-def check_commit(sha: str, subject: str) -> list[str]:
+def check_commit(sha: str) -> list[str]:
     packs, attributes = read_tree_from_commit(sha)
     # A commit before the packs existed has nothing to verify.
     if "packs/manifest.json" not in packs and not any(p != "packs/manifest.json" for p in packs):
@@ -159,11 +162,15 @@ def commits_in_range(spec: str) -> list[tuple[str, str]]:
     else:
         revs = git("rev-list", spec).decode().split()
 
-    found = []
-    for rev in revs:
-        subject = git("log", "-1", "--format=%h %s", rev).decode("utf-8", "replace").strip()
-        found.append((rev, subject))
-    return found
+    return [(rev, describe(rev)) for rev in revs]
+
+
+def describe(rev: str) -> str:
+    """`<short hash> <subject>` - the label a failing tree is reported under."""
+    try:
+        return git("log", "-1", "--format=%h %s", rev).decode("utf-8", "replace").strip()
+    except RuntimeError:
+        return rev
 
 
 def main() -> int:
@@ -189,20 +196,20 @@ def main() -> int:
             return 0
         print(f"checking {len(targets)} commit(s) in {args.range}")
         for sha, subject in targets:
-            problems = check_commit(sha, subject)
+            problems = check_commit(sha)
             if problems:
-                fail_lines(problems, f"{subject.split()[0]} ")
-                print(f"  {subject}: would publish a mismatch", file=sys.stderr)
+                report(problems, subject)
                 worst.extend(problems)
             else:
-                print(f"  {subject}: ok")
+                print(f"  ok   {subject}")
     elif args.commit:
-        problems = check_commit(args.commit, args.commit)
+        problems = check_commit(args.commit)
+        label = describe(args.commit)
         if problems:
-            fail_lines(problems, f"{args.commit[:7]} ")
+            report(problems, label)
             worst.extend(problems)
         else:
-            print(f"ok: {args.commit[:7]} matches its manifest")
+            print(f"ok: {label} matches its manifest")
     else:
         root = Path(args.tree).resolve() if args.tree else Path(__file__).resolve().parent
         if not (root / "packs").is_dir():
@@ -211,7 +218,7 @@ def main() -> int:
         packs, attributes = read_tree_from_disk(root)
         problems = verify(packs, attributes)
         if problems:
-            fail_lines(problems, "")
+            report(problems, str(root))
             worst.extend(problems)
         else:
             print(f"ok: {len(packs) - 1} packs match packs/manifest.json")
