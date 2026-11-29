@@ -394,6 +394,10 @@
     "HUD buttons": "Кнопки HUD",
     "HUD buttons · poster art": "Кнопки HUD · постер",
     "Poster art": "Постер",
-    "No video loaded": "Видео не загружено"
+    "No video loaded": "Видео не загружено",
+    "Check for updates": "Проверить обновления",
+    "Update available": "Доступно обновление",
+    "Donate": "Поддержать",
+    "Report a bug": "Сообщить об ошибке"
   }
 }

@@ -394,6 +394,10 @@
     "HUD buttons": "Бутони в HUD",
     "HUD buttons · poster art": "Бутони в HUD · плакат",
     "Poster art": "Плакат",
-    "No video loaded": "Няма заредено видео"
+    "No video loaded": "Няма заредено видео",
+    "Check for updates": "Проверка за актуализации",
+    "Update available": "Налична актуализация",
+    "Donate": "Дари",
+    "Report a bug": "Докладвай за грешка"
   }
 }

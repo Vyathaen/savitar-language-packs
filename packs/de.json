@@ -394,6 +394,10 @@
     "HUD buttons": "HUD-Tasten",
     "HUD buttons · poster art": "HUD-Tasten · Poster-Grafik",
     "Poster art": "Poster-Grafik",
-    "No video loaded": "Kein Video geladen"
+    "No video loaded": "Kein Video geladen",
+    "Check for updates": "Nach Updates suchen",
+    "Update available": "Update verfügbar",
+    "Donate": "Spenden",
+    "Report a bug": "Fehler melden"
   }
 }

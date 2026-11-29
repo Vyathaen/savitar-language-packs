@@ -398,6 +398,13 @@
     "Check for updates": "Buscar actualizaciones",
     "Update available": "Hay una actualización disponible",
     "Donate": "Donar",
-    "Report a bug": "Informar de un error"
+    "Report a bug": "Informar de un error",
+    "Open URL…": "Abrir URL…",
+    "Open URL": "Abrir URL",
+    "Open": "Abrir",
+    "Cancel": "Cancelar",
+    "Paste a stream link: http, https, rtsp, rtmp or udp.": "Pega un enlace de emisión: http, https, rtsp, rtmp o udp.",
+    "That is not a stream link. Paste an address, not a file path.": "Eso no es un enlace de emisión. Pega una dirección, no la ruta de un archivo.",
+    "That is a web page, not a stream. Paste the address of the video itself.": "Eso es una página web, no una emisión. Pega la dirección del vídeo en sí."
   }
 }
