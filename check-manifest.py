@@ -150,13 +150,27 @@ def check_commit(sha: str) -> list[str]:
     return verify(packs, attributes)
 
 
+def new_branch_base(tip: str) -> str | None:
+    """The commit a new branch starts from: its merge base with the default branch."""
+    for ref in ("origin/main", "main", "origin/HEAD"):
+        try:
+            return git("merge-base", tip, ref).decode().strip() or None
+        except RuntimeError:
+            continue
+    return None
+
+
 def commits_in_range(spec: str) -> list[tuple[str, str]]:
     if ".." in spec:
         before, after = spec.split("..", 1)
-        # A new branch reports an all-zero "before"; it has no range, so every
-        # commit it carries is checked.
+        # A new branch reports an all-zero "before"; check the commits it adds
+        # since the default branch, not the whole history before the manifest.
         if not before or before == ZERO:
-            revs = git("rev-list", after).decode().split()
+            base = new_branch_base(after)
+            if base is not None:
+                revs = git("rev-list", f"{base}..{after}").decode().split()
+            else:
+                revs = git("rev-list", "-n", "1", after).decode().split()
         else:
             revs = git("rev-list", f"{before}..{after}").decode().split()
     else:
